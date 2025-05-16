@@ -204,7 +204,13 @@ export class ProductService {
       where: { id }
     })
 
-    return product
+    if (!product) {
+      throw new NotFoundException('Product not found')
+    }
+
+    await this.invalidateProductCache()
+
+    return
   }
 
   async getProductCache() : Promise<Product[]> {
