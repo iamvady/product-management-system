@@ -1,0 +1,62 @@
+
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: product-management-server
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    networks:
+      - product_management_network
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  db:
+    container_name: product-management-db
+    image: postgres:15-alpine
+    ports:
+      - "5432:5432"
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    networks:
+      - product_management_network
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  redis:
+    container_name: product-management-redis
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - product_management_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+volumes:
+  db_data:
+    driver: local
+
+networks:
+  product_management_network:
+    driver: bridge

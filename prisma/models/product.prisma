@@ -1,0 +1,9 @@
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  price       Float
+  categories  Category[]  @relation("ProductCategories")
+  likeCount   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

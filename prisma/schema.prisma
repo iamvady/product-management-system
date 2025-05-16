@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+generator class_validator {
+  provider = "prisma-class-validator-generator"
+  output   = "./generated-models"
+}
+
+generator prisma_class_generator {
+  provider                 = "prisma-class-generator"
+  output                   = "./generated-models/classes"
+  dryRun                   = "false"
+  separateRelationFields   = "false"
+  preserveDefaultNullable  = "false"
+  useSwagger               = "false"
+  clientImportPath         = "../enums"
+  useNonNullableAssertions = "false"
+}
+
+generator prisma_swagger_generator {
+  provider                 = "prisma-class-generator"
+  output                   = "./generated-models/swagger"
+  useSwagger               = "true"
+  separateRelationFields   = "false"
+  dryRun                   = "false"
+  preserveDefaultNullable  = "false"
+  useNonNullableAssertions = "false"
+  clientImportPath         = "../enums"
+}
+
+generator typescriptInterfaces {
+  provider = "prisma-generator-typescript-interfaces"
+  output   = "./generated-models/types/index.ts"
+  prettier = "true"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  parentCategoryId   String?
+  parentCategory     Category?  @relation("ParentCategoryCategories", fields: [parentCategoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  childrenCategories Category[] @relation("ParentCategoryCategories")
+
+  products Product[] @relation("ProductCategories")
+}
+
+model ProductLikes {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  likeAt    DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, userId])
+}
+model Product {
+  id           String         @id @default(cuid())
+  name         String
+  price        Float
+  categories   Category[]     @relation("ProductCategories")
+  likeCount    Int            @default(0)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  ProductLikes ProductLikes[]
+}
+model UserCredentials {
+  id       String @id @default(cuid())
+  password String
+  userId   String @unique
+  user     User   @relation(fields: [userId], references: [id])
+}
+
+model User {
+  id              String           @id @default(cuid())
+  name            String
+  email           String           @unique
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  ProductLikes    ProductLikes[]
+  UserCredentials UserCredentials?
+}

@@ -1,0 +1,10 @@
+model ProductLikes {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  likeAt    DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  
+  @@unique([productId, userId])
+}

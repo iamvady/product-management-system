@@ -1,0 +1,43 @@
+generator client {
+    provider        = "prisma-client-js"
+    binaryTargets   = ["native", "linux-arm64-openssl-1.0.x"]
+}
+
+generator class_validator {
+    provider = "prisma-class-validator-generator"
+    output   = "./generated-models"
+}
+
+generator prisma_class_generator {
+    provider                 = "prisma-class-generator"
+    output                   = "./generated-models/classes"
+    dryRun                   = "false"
+    separateRelationFields   = "false"
+    preserveDefaultNullable  = "false"
+    useSwagger               = "false"
+    clientImportPath         = "../enums"
+    useNonNullableAssertions = "false"
+}
+
+generator prisma_swagger_generator {
+    provider                 = "prisma-class-generator"
+    output                   = "./generated-models/swagger"
+    useSwagger               = "true"
+    separateRelationFields   = "false"
+    dryRun                   = "false"
+    preserveDefaultNullable  = "false"
+    useNonNullableAssertions = "false"
+    clientImportPath         = "../enums"
+}
+
+generator typescriptInterfaces {
+    provider = "prisma-generator-typescript-interfaces"
+    output   = "./generated-models/types/index.ts"
+    prettier = "true"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
