@@ -3,6 +3,7 @@ import { CategoryService } from './category.service'
 import { CreateCategoryDto, UpdateCategoryDto } from './dto/category-input.dto'
 import { ApiBearerAuth, ApiResponse, ApiTags } from '@nestjs/swagger'
 import { CategoryResponseDto } from './dto/category-reponse.dto'
+import { Public } from 'src/shared/decorators/public.decorator'
 
 @Controller('category')
 @ApiTags('Category')
@@ -11,6 +12,7 @@ export class CategoryController {
   constructor(private readonly categoryService: CategoryService) {}
 
   @Post()
+  @Public()
   @ApiResponse({
     status: 201,
     description: 'Category created successfully',

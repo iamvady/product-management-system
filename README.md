@@ -95,7 +95,7 @@ Authorization: Bearer <your-token>
 
 ## 🚀 Caching Mechanism
 
-* `GET /api/products` is cached to minimize database queries.
+* `GET /api/products` is cached to minimize database queries. Caching first 20 products and time to live (TTL) is set to 5 minutes.
 * The cache is invalidated when:
 
   * A new product is added
@@ -125,15 +125,43 @@ yarn install --frozen-lockfile
 
 Create a `.env` file from `.env.example` in the root directory and configure it based on your environment.
 
+Example:
+
+```
+POSTGRES_USER=admin
+POSTGRES_PASSWORD=admin123456
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5432
+POSTGRES_DB=product-management
+
+DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}?schema=public
+
+ACCESS_TOKEN_SECRET='very-secret'
+ACCESS_TOKEN_EXPIRES_IN='1d'
+
+REDIS_HOST=localhost
+REDIS_PORT=6379
+REDIS_DATABASE=0
+REDIS_USERNAME=''
+REDIS_PASSWORD=''
+```
+
 ## 🏃 Running the Application
 
 ### 🔹 **Manual Setup**
 
 ```bash
+# Generate Prisma Client
 yarn prisma:generate
+
+# Push database schema
 yarn prisma:push
+
+# Seed initial data
 yarn seed:category
 yarn seed:product
+
+# Start the application
 yarn start:dev
 ```
 
@@ -142,8 +170,13 @@ Swagger UI is available at [http://localhost:3000/api-docs](http://localhost:300
 ### 🔹 **Docker Setup**
 
 ```bash
+# Build and run the Docker containers
 docker compose up --build -d
+
+# Push database schema
 docker exec product-management-server yarn prisma:push
+
+# Seed initial data
 docker exec product-management-server yarn seed:category
 docker exec product-management-server yarn seed:product
 ```
