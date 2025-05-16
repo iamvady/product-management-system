@@ -5,6 +5,7 @@ import { PaginationInputDto } from 'src/shared/dto/pagination.dto'
 import { CreateProductDto, UpdateProductDto } from './dto/product-input.dto'
 import { ProductResponseDto, ProductResponseWithPaginationDto } from './dto/product-response.dto'
 import { ProductService } from './product.service'
+import { Public } from 'src/shared/decorators/public.decorator'
 
 @Controller('products')
 @ApiTags('Product')
@@ -23,6 +24,7 @@ export class ProductController {
   }
 
   @Get()
+  @Public()
   @ApiResponse({
     status: 200,
     description: 'Products retrieved successfully',
@@ -33,6 +35,7 @@ export class ProductController {
   }
 
   @Get('search')
+  @Public()
   @ApiResponse({
     status: 200,
     description: 'Products retrieved successfully',
@@ -54,6 +57,7 @@ export class ProductController {
   }
 
   @Get(':id')
+  @Public()
   @ApiResponse({
     status: 200,
     description: 'Product retrieved successfully',

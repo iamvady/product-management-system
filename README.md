@@ -1,98 +1,155 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 📦 Product Management API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+## 🚀 Overview
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+This project is a **Product Management API** built with **Node.js** and **Nest.js**. It provides functionalities to manage products, categories, and user authentication. The API supports CRUD operations, search, pagination, like/unlike features, caching, and JWT-based authentication. Full API documentation is available at `/api-docs` through Swagger.
 
-## Description
+## ✨ Features
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+* CRUD operations for products and categories
+* Pagination support for product listing
+* Search products by name
+* Like/Unlike feature with toggle functionality
+* JWT-based authentication
+* API response caching for enhanced performance
+* Swagger documentation available at `/api-docs`
 
-## Project setup
+## 📌 API Endpoints
 
-```bash
-$ yarn install
+### 🔹 **Authentication**
+
+| Method   | Endpoint             | Description                     | Authentication |
+| -------- | -------------------- | ------------------------------- | -------------- |
+| **POST** | `/api/auth/register` | Register a new user             | No             |
+| **POST** | `/api/auth/login`    | User login and token generation | No             |
+
+### 🔹 **Products**
+
+| Method     | Endpoint                 | Description                                 | Authentication |
+| ---------- | ------------------------ | ------------------------------------------- | -------------- |
+| **GET**    | `/api/products`          | Retrieve all products (supports pagination) | No             |
+| **POST**   | `/api/products`          | Add a new product                           | ✅ Yes          |
+| **GET**    | `/api/products/search`   | Search products by name                     | No             |
+| **POST**   | `/api/products/:id/like` | Like or Unlike a product                    | ✅ Yes          |
+| **GET**    | `/api/products/:id`      | Get details of a specific product           | No             |
+| **PUT**    | `/api/products/:id`      | Update product details                      | ✅ Yes          |
+| **DELETE** | `/api/products/:id`      | Delete a product                            | ✅ Yes          |
+
+### 🔹 **Categories**
+
+| Method     | Endpoint            | Description             | Authentication |
+| ---------- | ------------------- | ----------------------- | -------------- |
+| **GET**    | `/api/category`     | Retrieve all categories | No             |
+| **POST**   | `/api/category`     | Add a new category      | ✅ Yes          |
+| **PUT**    | `/api/category/:id` | Update category details | ✅ Yes          |
+| **DELETE** | `/api/category/:id` | Delete a category       | ✅ Yes          |
+
+### 🔄 **Pagination**
+
+You can use the following query parameters:
+
+* `?page`: Page number (default is 1)
+* `?limit`: Number of items per page (default is 10)
+
+### 🔍 **Search**
+
+To search for products by name:
+
+```http
+GET /api/products/search?q=productName
 ```
 
-## Compile and run the project
+### 👍 **Like/Unlike Product**
 
-```bash
-# development
-$ yarn run start
+* Authenticated users can like or unlike a product.
+* Likes are toggled: if a user has liked a product, the next request will unlike it.
 
-# watch mode
-$ yarn run start:dev
+## 🗃️ Data Model
 
-# production mode
-$ yarn run start:prod
+### **Product**
+
+| Field        | Type   | Description        |
+| ------------ | ------ | ------------------ |
+| `id`         | String | Unique identifier  |
+| `name`       | String | Product name       |
+| `price`      | Number | Product price      |
+| `categories` | Array  | List of categories |
+| `likeCount`  | Number | Number of likes    |
+
+### **Category**
+
+| Field            | Type   | Description              |
+| ---------------- | ------ | ------------------------ |
+| `id`             | String | Unique identifier        |
+| `name`           | String | Category name            |
+| `parentCategory` | String | Parent category (if any) |
+
+## 🔐 Authentication
+
+* This API uses **JWT-based authentication**.
+* To access protected routes, you need to include a valid JWT token in the `Authorization` header:
+
+```http
+Authorization: Bearer <your-token>
 ```
 
-## Run tests
+## 🚀 Caching Mechanism
+
+* `GET /api/products` is cached to minimize database queries.
+* The cache is invalidated when:
+
+  * A new product is added
+  * A product is liked or unliked
+
+## ⚙️ Getting Started
+
+1. Clone the repository:
 
 ```bash
-# unit tests
-$ yarn run test
-
-# e2e tests
-$ yarn run test:e2e
-
-# test coverage
-$ yarn run test:cov
+git clone https://github.com/LeDuy0806/product-management.git
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+2. Navigate to the project folder:
 
 ```bash
-$ yarn install -g @nestjs/mau
-$ mau deploy
+cd product-management
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+3. Install dependencies:
 
-## Resources
+```bash
+yarn install --frozen-lockfile
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+## 🔧 Environment Variables
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+Create a `.env` file from `.env.example` in the root directory and configure it based on your environment.
 
-## Support
+## 🏃 Running the Application
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+### 🔹 **Manual Setup**
 
-## Stay in touch
+```bash
+yarn prisma:generate
+yarn prisma:push
+yarn seed:category
+yarn seed:product
+yarn start:dev
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+Swagger UI is available at [http://localhost:3000/api-docs](http://localhost:3000/api-docs)
 
-## License
+### 🔹 **Docker Setup**
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+```bash
+docker compose up --build -d
+docker exec product-management-server yarn prisma:push
+docker exec product-management-server yarn seed:category
+docker exec product-management-server yarn seed:product
+```
+
+Swagger UI is available at [http://localhost:3000/api-docs](http://localhost:3000/api-docs)
+
+## 📜 License
+
+This project is licensed under the MIT License.
