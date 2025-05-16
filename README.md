@@ -64,26 +64,6 @@ GET /api/products/search?q=productName
 * Authenticated users can like or unlike a product.
 * Likes are toggled: if a user has liked a product, the next request will unlike it.
 
-## 🗃️ Data Model
-
-### **Product**
-
-| Field        | Type   | Description        |
-| ------------ | ------ | ------------------ |
-| `id`         | String | Unique identifier  |
-| `name`       | String | Product name       |
-| `price`      | Number | Product price      |
-| `categories` | Array  | List of categories |
-| `likeCount`  | Number | Number of likes    |
-
-### **Category**
-
-| Field            | Type   | Description              |
-| ---------------- | ------ | ------------------------ |
-| `id`             | String | Unique identifier        |
-| `name`           | String | Category name            |
-| `parentCategory` | String | Parent category (if any) |
-
 ## 🔐 Authentication
 
 * This API uses **JWT-based authentication**.
@@ -100,6 +80,73 @@ Authorization: Bearer <your-token>
 
   * A new product is added
   * A product is liked or unliked
+
+## 🗃️ Data Model
+
+### **User**
+
+| Field          | Type     | Description                     |
+| -------------- | -------- | ------------------------------- |
+| `id`           | String   | Unique identifier               |
+| `name`         | String   | User's name                     |
+| `email`        | String   | User's email (unique)           |
+| `createdAt`    | DateTime | User's creation timestamp       |
+| `updatedAt`    | DateTime | User's last update timestamp    |
+
+### **UserCredentials**
+
+| Field      | Type   | Description           |
+| ---------- | ------ | --------------------- |
+| `id`       | String | Unique identifier     |
+| `password` | String | Encrypted password    |
+| `userId`   | String | Reference to the user |
+
+### **Category**
+
+| Field                | Type     | Description                       |
+| -------------------- | -------- | --------------------------------- |
+| `id`                 | String   | Unique identifier                 |
+| `name`               | String   | Category name                     |
+| `parentCategoryId`   | String   | Reference to the parent category  |
+| `createdAt`          | DateTime | Category's creation timestamp     |
+| `updatedAt`          | DateTime | Category's last update timestamp  |
+| `childrenCategories` | Array    | List of child categories          |
+| `products`           | Array    | List of products in this category |
+
+### **Product**
+
+| Field        | Type     | Description                     |
+| ------------ | -------- | ------------------------------- |
+| `id`         | String   | Unique identifier               |
+| `name`       | String   | Product name                    |
+| `price`      | Float    | Product price                   |
+| `categories` | Array    | List of categories associated   |
+| `likeCount`  | Number   | Number of likes                 |
+| `createdAt`  | DateTime | Product's creation timestamp    |
+| `updatedAt`  | DateTime | Product's last update timestamp |
+
+### **ProductLikes**
+
+| Field       | Type     | Description                          |
+| ----------- | -------- | ------------------------------------ |
+| `id`        | String   | Unique identifier                    |
+| `userId`    | String   | ID of the user who liked the product |
+| `productId` | String   | ID of the liked product              |
+| `likeAt`    | DateTime | Timestamp when the like occurred     |
+
+> The combination of \[`userId`, `productId`] is unique, ensuring a user can only like a product once.
+
+## 🗂️ ERD Diagram
+
+```plaintext
+(User) 1 ---- N (ProductLikes) N ---- 1 (Product)
+
+(Category) N ---- N (Product)
+
+(Category) 1 ---- N (Category) [Parent - Child]
+
+(User) 1 ---- 1 (UserCredentials)
+```
 
 ## ⚙️ Getting Started
 
