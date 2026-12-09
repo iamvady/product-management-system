@@ -153,13 +153,13 @@ Authorization: Bearer <your-token>
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/LeDuy0806/product-management.git
+git clone https://github.com/iamvady/product-management-system.git
 ```
 
 2. Navigate to the project folder:
 
 ```bash
-cd product-management
+cd product-management-system
 ```
 
 3. Install dependencies:
